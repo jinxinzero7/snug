@@ -1,0 +1,95 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Snug.ViewModels"
+        x:Class="Snug.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Snug"
+        Width="620"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowDecorations="None"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent">
+
+    <!-- Строка записи и лента плашек. Между ними окно по-настоящему
+         прозрачное, поэтому чёрным углам взяться неоткуда. -->
+    <StackPanel Spacing="10"
+                PointerWheelChanged="OnWheel">
+
+        <!-- Одно поле: пока печатаешь — ищет, Enter — создаёт,
+             Shift+Enter — создаёт и открывает в редакторе. -->
+        <TextBox Name="Capture"
+                 Classes="capture"
+                 Text="{Binding Query}"
+                 PlaceholderText="Write something down…"
+                 AcceptsReturn="False"
+                 KeyDown="OnCaptureKeyDown" />
+
+        <!-- Окно, в котором едет лента. Высоту ставит код: она зависит
+             от того, сколько плашек реально есть. -->
+        <Border Name="Viewport"
+                ClipToBounds="True"
+                Background="Transparent"
+                IsVisible="{Binding !IsEmpty}">
+
+            <ItemsControl Name="Strip"
+                          ItemsSource="{Binding Strip}"
+                          VerticalAlignment="Top">
+                <ItemsControl.Transitions>
+                    <Transitions>
+                        <TransformOperationsTransition Property="RenderTransform"
+                                                       Duration="0:0:0.22"
+                                                       Easing="CubicEaseOut" />
+                    </Transitions>
+                </ItemsControl.Transitions>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:EntryViewModel">
+                        <Border Classes="card"
+                                Classes.focused="{Binding IsFocused}"
+                                Classes.near="{Binding IsNear}"
+                                PointerPressed="OnCardPressed"
+                                PointerMoved="OnCardHover">
+
+                            <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+                                <ToggleButton Classes="circle"
+                                              IsChecked="{Binding IsDone}" />
+
+                                <StackPanel Grid.Column="1" Spacing="2">
+                                    <TextBlock Classes="title"
+                                               Classes.focused="{Binding IsFocused}"
+                                               Classes.done="{Binding IsDone}"
+                                               Text="{Binding Title}"
+                                               TextTrimming="CharacterEllipsis" />
+
+                                    <TextBlock Classes="preview"
+                                               Text="{Binding Preview}"
+                                               IsVisible="{Binding ShowPreview}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <Border Classes="plate" IsVisible="{Binding IsEmpty}">
+            <TextBlock Classes="hint" Text="{Binding EmptyHint}" Margin="0,16" />
+        </Border>
+
+        <!-- Задержали мышь на записи — она раскрывается целиком, прямо здесь.
+             Не всплывающим окном: оно забрало бы фокус, а шторка на его потерю
+             закрывается, и заглянуть в запись означало бы её потерять. -->
+        <Border Classes="plate" IsVisible="{Binding HasPeek}">
+            <TextBlock Classes="peek"
+                       Text="{Binding Peek.Body}"
+                       TextWrapping="Wrap"
+                       MaxLines="12"
+                       TextTrimming="CharacterEllipsis" />
+        </Border>
+
+    </StackPanel>
+</Window>

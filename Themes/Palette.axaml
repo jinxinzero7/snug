@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Одни и те же роли в обеих темах. В разметке цвета берутся только
+         через DynamicResource по этим именам — прямых hex-значений в UI нет. -->
+    <ResourceDictionary.ThemeDictionaries>
+
+        <ResourceDictionary x:Key="Dark">
+            <!-- Отдельный Color, а не Brush: подложка шторки тонируется цветом, не кистью. -->
+            <Color x:Key="WindowColor">#20201F</Color>
+            <!-- Плашки шторки почти непрозрачные: сквозь них не должен читаться
+                 текст того окна, что осталось под шторкой. Прозрачность здесь
+                 нужна только чтобы шторка не выглядела вырезанной из экрана. -->
+            <SolidColorBrush x:Key="PlateBackground" Color="#FA201F1F" />
+            <SolidColorBrush x:Key="WindowBackground" Color="#20201F" />
+            <SolidColorBrush x:Key="PanelBackground"  Color="#1D1D1C" />
+            <SolidColorBrush x:Key="InputBackground"  Color="#2C2C2A" />
+            <SolidColorBrush x:Key="Selection"        Color="#343433" />
+            <SolidColorBrush x:Key="Divider"          Color="#2E2E2C" />
+            <SolidColorBrush x:Key="Text"             Color="#EDEBE6" />
+            <SolidColorBrush x:Key="Secondary"        Color="#9A9892" />
+            <SolidColorBrush x:Key="Placeholder"      Color="#535351" />
+            <SolidColorBrush x:Key="Accent"           Color="#C96442" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="WindowColor">#F7F5EF</Color>
+            <SolidColorBrush x:Key="PlateBackground" Color="#FAF7F5EF" />
+            <SolidColorBrush x:Key="WindowBackground" Color="#F7F5EF" />
+            <SolidColorBrush x:Key="PanelBackground"  Color="#F0EDE3" />
+            <SolidColorBrush x:Key="InputBackground"  Color="#FFFDF7" />
+            <SolidColorBrush x:Key="Selection"        Color="#E6E2D6" />
+            <SolidColorBrush x:Key="Divider"          Color="#E2DED2" />
+            <SolidColorBrush x:Key="Text"             Color="#23221F" />
+            <SolidColorBrush x:Key="Secondary"        Color="#6B6860" />
+            <SolidColorBrush x:Key="Placeholder"      Color="#A8A599" />
+            <SolidColorBrush x:Key="Accent"           Color="#B0512C" />
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

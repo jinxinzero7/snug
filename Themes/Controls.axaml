@@ -1,0 +1,253 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Плашка шторки: полупрозрачная карточка на прозрачном окне. -->
+    <Style Selector="Border.plate">
+        <Setter Property="Background" Value="{DynamicResource PlateBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Divider}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+    </Style>
+
+    <!-- Единственное поле приложения: и поиск, и создание. Оно же — верхняя плашка. -->
+    <Style Selector="TextBox.capture">
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource Text}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource Selection}" />
+        <Setter Property="SelectionForegroundBrush" Value="{DynamicResource Text}" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="18,15" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="MinHeight" Value="0" />
+    </Style>
+
+    <!-- Fluent красит фон и рамку изнутри шаблона, поэтому перебиваем там же.
+         Рамки нет ни в одном состоянии: строка ввода — это просто плашка,
+         подсвечивать её нечем и незачем, курсор и так стоит только в ней. -->
+    <Style Selector="TextBox.capture /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource PlateBackground}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="TextBox.capture:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource PlateBackground}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="TextBox.capture:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource PlateBackground}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="TextBox.capture /template/ TextBlock#PART_Placeholder">
+        <Setter Property="Foreground" Value="{DynamicResource Placeholder}" />
+        <Setter Property="Opacity" Value="1" />
+    </Style>
+
+    <!-- Страница редактора: тот же TextBox, только без рамки и крупнее. -->
+    <Style Selector="TextBox.page">
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource Accent}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource Selection}" />
+        <Setter Property="SelectionForegroundBrush" Value="{DynamicResource Text}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+    </Style>
+    <Style Selector="TextBox.page /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <!-- Плашка записи в ленте шторки.
+
+         Размер задаётся масштабом, а не высотой: масштаб не участвует в
+         разметке, поэтому все плашки занимают одинаковое место и лента
+         остаётся ровной сеткой — иначе выбранная плашка, вырастая,
+         толкала бы соседние и лента дёргалась бы на каждом щелчке колеса.
+
+         Базовое состояние здесь — дальняя плашка; ближние и выбранная
+         перебивают его ниже. -->
+    <Style Selector="Border.card">
+        <Setter Property="Height" Value="58" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="Background" Value="{DynamicResource PlateBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Divider}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+        <Setter Property="RenderTransform" Value="scale(0.88)" />
+        <!-- Прозрачностью дальние плашки не приглушаются: она пропускает
+             сквозь плашку то, что осталось на экране под шторкой, и текст
+             записи начинает спорить с чужим текстом. Расстояние показывают
+             размер и цвет заголовка — этого хватает. -->
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform"
+                                               Duration="0:0:0.22"
+                                               Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.card.near">
+        <Setter Property="RenderTransform" Value="scale(0.94)" />
+    </Style>
+    <Style Selector="Border.card.focused">
+        <Setter Property="RenderTransform" Value="scale(1)" />
+    </Style>
+
+    <!-- Список заметок в окне редактора. -->
+    <Style Selector="ListBox.library">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ListBox.library ListBoxItem">
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="Margin" Value="0,1" />
+        <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <Style Selector="ListBox.library ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource PanelBackground}" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.12" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="ListBox.library ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource Selection}" />
+    </Style>
+    <Style Selector="ListBox.library ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource Selection}" />
+    </Style>
+    <Style Selector="ListBox.library ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter TextBlock.title">
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+    </Style>
+
+    <!-- Первая строка записи — её заголовок. Выбранная запись в шторке
+         крупнее и ярче остальных: размер здесь и есть отметка выбора. -->
+    <Style Selector="TextBlock.title">
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="ItemsControl TextBlock.title">
+        <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+        <Setter Property="FontSize" Value="13.5" />
+    </Style>
+    <Style Selector="TextBlock.title.focused">
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style Selector="TextBlock.title.done">
+        <Setter Property="Foreground" Value="{DynamicResource Placeholder}" />
+        <Setter Property="TextDecorations" Value="Strikethrough" />
+    </Style>
+
+    <!-- Запись, раскрытая в шторке целиком. Текст обычный: разметки в
+         приложении нет, первая строка и так читается как заголовок. -->
+    <Style Selector="TextBlock.peek">
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="Margin" Value="18,15" />
+    </Style>
+
+    <!-- Остальной текст, серым, одной строкой. -->
+    <Style Selector="TextBlock.preview">
+        <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+        <Setter Property="FontSize" Value="12.5" />
+    </Style>
+
+    <!-- Кнопка-иконка в верхней панели редактора. -->
+    <Style Selector="Button.icon">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource Secondary}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="CornerRadius" Value="15" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <!-- Фон непрозрачный, под цвет панели: анимировать его от Transparent
+         нельзя — цвет тянется вместе с альфой и даёт белую вспышку. -->
+    <Style Selector="Button.icon /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource PanelBackground}" />
+        <Setter Property="CornerRadius" Value="15" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.12" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.icon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource Selection}" />
+    </Style>
+    <Style Selector="Button.icon:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+    </Style>
+
+    <Style Selector="TextBlock.hint">
+        <Setter Property="Foreground" Value="{DynamicResource Placeholder}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,28,0,0" />
+    </Style>
+
+    <!-- Кружок «сделано». Квадратов в приложении нет. -->
+    <Style Selector="ToggleButton.circle">
+        <Setter Property="Width" Value="18" />
+        <Setter Property="Height" Value="18" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Margin" Value="0,2,12,0" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="ring"
+                        Width="18" Height="18" CornerRadius="9"
+                        Background="Transparent"
+                        BorderThickness="1.5"
+                        BorderBrush="{DynamicResource Placeholder}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.15" />
+                            <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <Path Name="tick"
+                          Width="10" Height="10"
+                          Stretch="Uniform"
+                          Opacity="0"
+                          Stroke="{DynamicResource WindowBackground}"
+                          StrokeThickness="2"
+                          StrokeLineCap="Round"
+                          StrokeJoin="Round"
+                          Data="M 1,5 L 4,8 L 9,2">
+                        <Path.Transitions>
+                            <Transitions>
+                                <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+                            </Transitions>
+                        </Path.Transitions>
+                    </Path>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ToggleButton.circle:pointerover /template/ Border#ring">
+        <Setter Property="BorderBrush" Value="{DynamicResource Secondary}" />
+    </Style>
+    <Style Selector="ToggleButton.circle:checked /template/ Border#ring">
+        <Setter Property="Background" Value="{DynamicResource Accent}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+    </Style>
+    <Style Selector="ToggleButton.circle:checked /template/ Path#tick">
+        <Setter Property="Opacity" Value="1" />
+    </Style>
+
+</Styles>
